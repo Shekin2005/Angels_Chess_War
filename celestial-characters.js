@@ -900,7 +900,10 @@ function updateSwordGrip(entry, time) {
 function animate() {
     requestAnimationFrame(animate);
     // dt: Stores a value used by the game.
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const frameDelta = Math.min(clock.getDelta(), 0.05);
+const dt = window.CelestialSceneState?.moving === false
+    ? 0
+    : frameDelta;
     // state: Stores a value used by the game.
     const state = window.CelestialSceneState;
     resize();
