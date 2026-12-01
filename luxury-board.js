@@ -431,7 +431,8 @@ const celestialDelta = window.CelestialSceneState?.moving === false
     camera.aspect=w/h;camera.position.set(...state.eye);
     camera.lookAt(...state.target);camera.updateProjectionMatrix();
   }
-  starMat.uniforms.uTime.value=performance.now()*0.001;
+  starMat.uniforms.uTime.value =
+    window.CelestialSceneState?.elapsed ?? 0;
   // Independent star camera: fixed FOV and zero translation. It only rotates
   // with the user's view; scrolling/zooming cannot enlarge the star field.
   starCamera.aspect=w/h;
