@@ -412,7 +412,10 @@ starScene.add(new THREE.Points(starGeo,starMat));
 // animate(): Updates the scene over time for animation.
 function animate(){
   // celestialDelta: Stores a value used by the game.
-  const celestialDelta=Math.min(celestialClock.getDelta(),0.05);
+  const frameDelta = Math.min(celestialClock.getDelta(), 0.05);
+const celestialDelta = window.CelestialSceneState?.moving === false
+    ? 0
+    : frameDelta;
   // Repeats this block for the required items or frames.
   for(const mixer of celestialMixers)mixer.update(celestialDelta);
   requestAnimationFrame(animate);
